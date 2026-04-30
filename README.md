@@ -1,7 +1,9 @@
 # EdgePhish-5G Research Project
+## 📄 Dataset (Zenodo)
+https://doi.org/10.5281/zenodo.19916344
 
 **Paper:** *Real-Time Phishing URL Detection in 5G Core Networks Using Lightweight Hybrid BERT-TF-IDF with Edge Intelligence*
-**Target:** ITC-Egypt 2026, Track 4 (AI/ML for Communications)
+
 
 ---
 
@@ -102,7 +104,7 @@ Or update `configs/main_config.yaml`:
 dataset:
   primary_path: "path/to/splits_directory_or_csv"
 ```
-
+ Full dataset available on Zenodo: https://doi.org/10.5281/zenodo.19916344
 ---
 
 ## Running the Pipeline
@@ -176,3 +178,15 @@ Each run saves `outputs/config_used.yaml` — the exact config snapshot.
 | M-2 | Attack functions preserve URL scheme | `src/adversarial/evaluator.py` |
 | M-6 | Multi-seed CI uses `scipy.stats.t` | `src/evaluation/metrics.py` |
 | PB-1 | Input-conditioned alpha gate | `src/models/edgephish.py` |
+
+## Citation
+
+If you use this dataset, please cite:
+
+@dataset{albattra_2026_edgephish5g,
+  title     = {EdgePhish-5G: A Hybrid Phishing URL Detection Dataset for 5G Edge Deployment},
+  author    = {Hassan Albattra},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.19916344}
+}
