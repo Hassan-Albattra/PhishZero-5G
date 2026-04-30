@@ -1,0 +1,42 @@
+|# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Model checkpoints
+*.pt
+*.pth
+*.onnx
+*.joblib
+
+# Data (use Zenodo for dataset)
+data/
+outputs/
+*.parquet
+
+# Logs
+*.log
+logs/
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary files
+_*.py
+old trial/

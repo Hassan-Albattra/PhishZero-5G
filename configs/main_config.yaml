@@ -1,0 +1,61 @@
+dataset:
+  # Override with EDGEPHISH_DATA env var on other machines
+  primary_path: "${EDGEPHISH_DATA:data/splits/primary_authoritative}"
+  phiusiil_path: ""
+  split_train_end: 238000
+  split_val_end:   289000
+  split_test_end:  335000
+model:
+  bert_projection_dim:    256
+  tfidf_input_dim:        2048
+  tfidf_projection_dim:   256
+  fusion_strategy:        alpha_gate
+  input_conditioned_gate: true
+  head_hidden_dim:        256
+  head_dropout:           0.20
+  bert_dropout:           0.10
+  tfidf_dropout:          0.30
+  decision_threshold:     0.50
+  temperature:            4.0
+  lambda_kd:              0.70
+training:
+  seed:              42
+  warmup_epochs:     3
+  full_kd_epochs:    15
+  patience:          5
+  learning_rate:     2.0e-5
+  head_lr:           1.0e-4
+  warmup_lr:         1.0e-3
+  batch_size:        32
+  warmup_batch_size: 128
+  weight_decay:      0.01
+  device:            cuda
+  tfidf_only_baseline: false
+feature_extraction:
+  tfidf:
+    ngram_range:    [2, 4]
+    analyzer:       char_wb
+    max_features:   50000
+    chi2_k:         5000
+    svd_components: 2048
+adversarial:
+  base_seed:    42
+  rates:        [0.05, 0.10, 0.20, 0.30]
+  attack_types:
+    - char_substitution
+    - url_encoding
+    - subdomain_injection
+    - path_randomization
+    - homoglyph
+    - punycode
+latency:
+  n_warmup:   100
+  n_measure:  1000
+  sla_p99_ms: 10.0
+calibration:
+  target_fpr: 0.007
+output:
+  results_dir:    outputs/
+  checkpoint_dir: outputs/artifacts/
+  log_dir:        outputs/logs/
+  log_level:      INFO
