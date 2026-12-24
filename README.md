@@ -1,6 +1,10 @@
-# EdgePhish-5G Research Project
-## 📄 Dataset (Zenodo)
-https://doi.org/10.5281/zenodo.19916344
+# EdgePhish-5G research pipeline
+
+This repository contains the original experiments for a hybrid DistilBERT and TF-IDF phishing URL classifier. Use it to explore training, evaluation and the figures from the research.
+
+**Looking for the deployment code?** See [PhishZero-5G-Ops](https://github.com/Hassan-Albattra/PhishZero-5G-Ops) for ONNX export, CPU latency benchmarks, Docker packaging, the FastAPI service and smoke tests.
+
+[Dataset on Zenodo](https://doi.org/10.5281/zenodo.19916344) · 339,525 labeled URLs
 
 **Paper:** *Real-Time Phishing URL Detection in 5G Core Networks Using Lightweight Hybrid BERT-TF-IDF with Edge Intelligence*
 
@@ -73,39 +77,35 @@ EdgePhish-5G-Research/
 
 ## Setup
 
+Clone the repository and set up a virtual environment.
+
 ```bash
-cd "D:\MUST UNI\EdgePhish-5G-Research"
-
-# Create and activate virtual environment
+git clone https://github.com/Hassan-Albattra/PhishZero-5G.git
+cd PhishZero-5G
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-
-# Install all dependencies
-pip install -r requirements.txt
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-> **Required packages:** torch, transformers, pyarrow, scikit-learn, scipy, pandas, numpy, matplotlib, pyyaml
-
----
+On Windows PowerShell, replace the activation command with `.\.venv\Scripts\Activate.ps1`.
 
 ## Dataset
 
-Place the authoritative parquet splits at:
-```
-D:\MUST UNI\dataset\edgephish_data_v3_processed\splits\primary_authoritative\
-  ├── train.parquet
-  ├── val.parquet
-  ├── test.parquet
-  └── zero_day.parquet
-```
+Download the [EdgePhish-5G dataset](https://doi.org/10.5281/zenodo.19916344). Keep the prepared Parquet files together in a directory outside the repository.
 
-Or update `configs/main_config.yaml`:
+| File | Split |
+| --- | --- |
+| `train.parquet` | Training |
+| `val.parquet` | Validation |
+| `test.parquet` | Test |
+| `zero_day.parquet` | Zero-day evaluation |
+
+Set `dataset.primary_path` in [configs/main_config.yaml](configs/main_config.yaml) to the directory on your machine. Keep the other dataset settings unchanged. For example, if the splits directory is next to the repository, use this relative path when running from the repository root.
+
 ```yaml
 dataset:
-  primary_path: "path/to/splits_directory_or_csv"
+  primary_path: "../primary_authoritative"
 ```
- Full dataset available on Zenodo: https://doi.org/10.5281/zenodo.19916344
----
 
 ## Running the Pipeline
 
